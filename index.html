@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NİSA ABLA! 🐵</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Başlık */
+        .header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            text-align: center;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 
+                3px 3px 0 #000,
+                -3px -3px 0 #000,
+                3px -3px 0 #000,
+                -3px 3px 0 #000,
+                0 0 20px rgba(255, 255, 0, 0.8);
+            animation: rainbow 2s linear infinite, shake 0.5s infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        /* Maymun */
+        .monkey {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.2s ease;
+            animation: monkeyFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes monkeyFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .monkey:hover {
+            transform: scale(1.3) rotate(15deg) !important;
+        }
+
+        .monkey img {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+        }
+
+        /* Konuşma Balonu */
+        .speech-bubble {
+            position: fixed;
+            background: white;
+            border: 5px solid #000;
+            border-radius: 30px;
+            padding: 20px 30px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 2px 2px 0 #ffff00;
+            z-index: 200;
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 25px solid #000;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 20px solid white;
+            z-index: 1;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Ses Efekti Görseli */
+        .sound-wave {
+            position: fixed;
+            font-size: 60px;
+            animation: soundPulse 0.5s ease-out forwards;
+            z-index: 150;
+            pointer-events: none;
+        }
+
+        @keyframes soundPulse {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        /* Patlama Efekti */
+        .explosion {
+            position: fixed;
+            font-size: 80px;
+            animation: explode 0.8s ease-out forwards;
+            z-index: 300;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Skor Tablosu */
+        .score-board {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            border: 4px solid #ffd700;
+            border-radius: 20px;
+            padding: 15px 30px;
+            z-index: 1000;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        .score-board .score {
+            font-size: 36px;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+        }
+
+        /* Alt Mesaj */
+        .bottom-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 5px solid #000;
+            border-radius: 25px;
+            padding: 20px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff0000;
+            text-align: center;
+            z-index: 1000;
+            animation: wiggle 1s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: translateX(-50%) rotate(-1deg); }
+            50% { transform: translateX(-50%) rotate(1deg); }
+        }
+
+        /* Konfeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            animation: confettiFall 3s linear forwards;
+            z-index: 50;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Emoji Yağmuru */
+        .emoji-rain {
+            position: fixed;
+            font-size: 40px;
+            animation: emojiDrop 4s linear forwards;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        @keyframes emojiDrop {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive - Telefon */
+        @media (max-width: 768px) {
+            body {
+                touch-action: manipulation;
+            }
+            
+            .header {
+                top: 10px;
+                width: 100%;
+                padding: 0 10px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+                line-height: 1.2;
+            }
+            
+            .monkey {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .speech-bubble {
+                font-size: 20px;
+                padding: 12px 18px;
+                max-width: 80%;
+                word-wrap: break-word;
+            }
+            
+            .speech-bubble::after {
+                bottom: -15px;
+                border-left: 15px solid transparent;
+                border-right: 15px solid transparent;
+                border-top: 18px solid #000;
+            }
+            
+            .speech-bubble::before {
+                bottom: -10px;
+                border-left: 12px solid transparent;
+                border-right: 12px solid transparent;
+                border-top: 15px solid white;
+            }
+            
+            .score-board {
+                top: 70px;
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+            
+            .score-board .score {
+                font-size: 24px;
+            }
+            
+            .bottom-message {
+                font-size: 14px;
+                padding: 12px 20px;
+                bottom: 15px;
+                max-width: 90%;
+                line-height: 1.4;
+            }
+            
+            .sound-wave {
+                font-size: 40px;
+            }
+            
+            .explosion {
+                font-size: 60px;
+            }
+            
+            .emoji-rain {
+                font-size: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .monkey {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .speech-bubble {
+                font-size: 18px;
+                padding: 10px 15px;
+            }
+            
+            .score-board {
+                font-size: 14px;
+                padding: 8px 15px;
+            }
+            
+            .score-board .score {
+                font-size: 20px;
+            }
+            
+            .bottom-message {
+                font-size: 12px;
+                padding: 10px 15px;
+            }
+        }
+
+        /* Çılgın Animasyonlar */
+        @keyframes crazyRotate {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.5); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .crazy {
+            animation: crazyRotate 0.5s ease-in-out !important;
+        }
+
+        /* Titreşim */
+        @keyframes vibrate {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-2px, 2px); }
+            20% { transform: translate(2px, -2px); }
+            30% { transform: translate(-2px, -2px); }
+            40% { transform: translate(2px, 2px); }
+            50% { transform: translate(-2px, 2px); }
+            60% { transform: translate(2px, -2px); }
+            70% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 2px); }
+            90% { transform: translate(-2px, -2px); }
+        }
+
+        .vibrating {
+            animation: vibrate 0.3s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐵 NİSA ABLA! 🐵</h1>
+    </div>
+
+    <div class="score-board">
+        <div>Maymun Sayısı</div>
+        <div class="score" id="score">0</div>
+    </div>
+
+    <div class="bottom-message">
+        🎯 Maymunlara tıkla daha çok "NİSA ABLA" duymak için! 🎯
+    </div>
+
+    <script>
+        let score = 0;
+        const monkeyEmojis = ['🐵', '🙈', '🙉', '🙊', '🐒'];
+        const soundEmojis = ['💥', '💫', '⭐', '✨', '🎉', '🎊'];
+        const phrases = [
+            'NİSA ABLA!',
+            'NİSAAA ABLAA!',
+            'NİSA ABLAAA! 🐵',
+            'ABLAAAA!',
+            'NİSA NİSA NİSA!',
+            'ABLA ABLA ABLA!',
+            'NİSAAAAAAAA!',
+            '🐵 NİSA ABLA! 🐵',
+            'ABLAM NİSA!',
+            'NİSA ABLA NABER?!'
+        ];
+
+        // Ses çalma fonksiyonu (text-to-speech)
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tr-TR';
+                utterance.rate = 1.5;
+                utterance.pitch = 1.5;
+                utterance.volume = 1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Maymun oluştur
+        function createMonkey() {
+            const monkey = document.createElement('div');
+            monkey.className = 'monkey';
+            
+            const emoji = monkeyEmojis[Math.floor(Math.random() * monkeyEmojis.length)];
+            
+            // Mobil için boyut ayarı
+            const isMobile = window.innerWidth <= 768;
+            const monkeySize = isMobile ? (window.innerWidth <= 480 ? 60 : 70) : 120;
+            const fontSize = monkeySize;
+            
+            monkey.innerHTML = `<div style="font-size: ${fontSize}px;">${emoji}</div>`;
+            
+            // Rastgele pozisyon (mobil için optimize)
+            const padding = isMobile ? 20 : 50;
+            const bottomSpace = isMobile ? 120 : 200;
+            const topSpace = isMobile ? 140 : 180;
+            
+            const x = Math.random() * (window.innerWidth - monkeySize - padding) + padding/2;
+            const y = Math.random() * (window.innerHeight - bottomSpace - topSpace) + topSpace;
+            
+            monkey.style.left = x + 'px';
+            monkey.style.top = y + 'px';
+            monkey.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.body.appendChild(monkey);
+            
+            // Tıklama ve dokunma eventi
+            monkey.addEventListener('click', function(e) {
+                e.preventDefault();
+                monkeyClicked(this, e);
+            });
+            
+            monkey.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                monkeyClicked(this, e.touches[0]);
+            });
+            
+            // Otomatik konuşma
+            setTimeout(() => {
+                if (document.body.contains(monkey)) {
+                    autoSpeak(monkey);
+                }
+            }, Math.random() * 3000 + 2000);
+        }
+
+        // Maymuna tıklandığında
+        function monkeyClicked(monkey, e) {
+            score++;
+            document.getElementById('score').textContent = score;
+            
+            // Rastgele cümle seç
+            const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            // Konuşma balonu göster
+            showSpeechBubble(monkey, phrase);
+            
+            // Ses çal
+            speak(phrase);
+            
+            // Patlama efekti
+            createExplosion(e.clientX, e.clientY);
+            
+            // Ses dalgası
+            createSoundWave(e.clientX, e.clientY);
+            
+            // Konfeti
+            createConfetti(e.clientX, e.clientY);
+            
+            // Maymunu çılgınca döndür
+            monkey.classList.add('crazy');
+            setTimeout(() => monkey.classList.remove('crazy'), 500);
+            
+            // Ekranı titret
+            document.body.classList.add('vibrating');
+            setTimeout(() => document.body.classList.remove('vibrating'), 300);
+        }
+
+        // Otomatik konuşma
+        function autoSpeak(monkey) {
+            if (!document.body.contains(monkey)) return;
+            
+            const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+            showSpeechBubble(monkey, phrase);
+            speak(phrase);
+            
+            // Bir süre sonra tekrar konuş
+            setTimeout(() => {
+                if (document.body.contains(monkey)) {
+                    autoSpeak(monkey);
+                }
+            }, Math.random() * 5000 + 3000);
+        }
+
+        // Konuşma balonu göster
+        function showSpeechBubble(monkey, text) {
+            const bubble = document.createElement('div');
+            bubble.className = 'speech-bubble';
+            bubble.textContent = text;
+            
+            const rect = monkey.getBoundingClientRect();
+            bubble.style.left = (rect.left + rect.width / 2) + 'px';
+            bubble.style.top = (rect.top - 80) + 'px';
+            bubble.style.transform = 'translateX(-50%)';
+            
+            document.body.appendChild(bubble);
+            
+            setTimeout(() => {
+                bubble.remove();
+            }, 2000);
+        }
+
+        // Patlama efekti
+        function createExplosion(x, y) {
+            const explosion = document.createElement('div');
+            explosion.className = 'explosion';
+            explosion.textContent = soundEmojis[Math.floor(Math.random() * soundEmojis.length)];
+            explosion.style.left = x + 'px';
+            explosion.style.top = y + 'px';
+            document.body.appendChild(explosion);
+            
+            setTimeout(() => explosion.remove(), 800);
+        }
+
+        // Ses dalgası
+        function createSoundWave(x, y) {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const wave = document.createElement('div');
+                    wave.className = 'sound-wave';
+                    wave.textContent = '💨';
+                    wave.style.left = x + 'px';
+                    wave.style.top = y + 'px';
+                    document.body.appendChild(wave);
+                    
+                    setTimeout(() => wave.remove(), 500);
+                }, i * 100);
+            }
+        }
+
+        // Konfeti
+        function createConfetti(x, y) {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Emoji yağmuru
+        function createEmojiRain() {
+            const emojis = ['🐵', '🍌', '❤️', '😂', '🎉', '⭐', '💕'];
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji-rain';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * window.innerWidth + 'px';
+            emoji.style.top = '-50px';
+            emoji.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => emoji.remove(), 4000);
+        }
+
+        // Sürekli emoji yağmuru
+        setInterval(createEmojiRain, 500);
+
+        // Başlangıçta maymunlar oluştur (mobilde daha az)
+        const isMobile = window.innerWidth <= 768;
+        const initialMonkeys = isMobile ? 5 : 8;
+        const maxMonkeys = isMobile ? 8 : 12;
+        
+        for (let i = 0; i < initialMonkeys; i++) {
+            setTimeout(() => createMonkey(), i * 500);
+        }
+
+        // Sürekli yeni maymunlar ekle
+        setInterval(() => {
+            const monkeyCount = document.querySelectorAll('.monkey').length;
+            if (monkeyCount < maxMonkeys) {
+                createMonkey();
+            }
+        }, 3000);
+
+        // Rastgele maymun hareketleri
+        setInterval(() => {
+            const monkeys = document.querySelectorAll('.monkey');
+            const isMobile = window.innerWidth <= 768;
+            const monkeySize = isMobile ? (window.innerWidth <= 480 ? 60 : 70) : 120;
+            const padding = isMobile ? 20 : 50;
+            const bottomSpace = isMobile ? 120 : 200;
+            const topSpace = isMobile ? 140 : 180;
+            
+            monkeys.forEach(monkey => {
+                const newX = Math.random() * (window.innerWidth - monkeySize - padding) + padding/2;
+                const newY = Math.random() * (window.innerHeight - bottomSpace - topSpace) + topSpace;
+                
+                monkey.style.transition = 'all 2s ease-in-out';
+                monkey.style.left = newX + 'px';
+                monkey.style.top = newY + 'px';
+            });
+        }, 5000);
+
+        // Hoş geldin mesajı
+        setTimeout(() => {
+            speak('Nisa Abla! Hoş geldin!');
+        }, 1000);
+
+        // Ekran yönü değiştiğinde yeniden düzenle
+        window.addEventListener('resize', () => {
+            const monkeys = document.querySelectorAll('.monkey');
+            const isMobile = window.innerWidth <= 768;
+            const monkeySize = isMobile ? (window.innerWidth <= 480 ? 60 : 70) : 120;
+            const padding = isMobile ? 20 : 50;
+            const bottomSpace = isMobile ? 120 : 200;
+            const topSpace = isMobile ? 140 : 180;
+            
+            monkeys.forEach(monkey => {
+                // Maymun boyutunu güncelle
+                const emoji = monkey.querySelector('div');
+                if (emoji) {
+                    emoji.style.fontSize = monkeySize + 'px';
+                }
+                
+                // Pozisyonu kontrol et ve gerekirse düzelt
+                const rect = monkey.getBoundingClientRect();
+                if (rect.right > window.innerWidth || rect.bottom > window.innerHeight - bottomSpace || rect.top < topSpace) {
+                    const newX = Math.random() * (window.innerWidth - monkeySize - padding) + padding/2;
+                    const newY = Math.random() * (window.innerHeight - bottomSpace - topSpace) + topSpace;
+                    monkey.style.left = newX + 'px';
+                    monkey.style.top = newY + 'px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
